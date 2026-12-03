@@ -22,7 +22,7 @@ export async function POST(request: Request) {
     if (
       typeof filename !== 'string' ||
       filename.length > 180 ||
-      !^[\w.-]+$/.test(filename) ||
+      !/^[\w.-]+$/.test(filename) ||
       !allowedTypes.includes(contentType) ||
       !['image', 'digital', 'reel'].includes(kind)
     ) {
