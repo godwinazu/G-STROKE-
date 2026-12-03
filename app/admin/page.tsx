@@ -1,11 +1,9 @@
 import { redirect } from 'next/navigation';
-import { AdminDashboard } from '@/components/admin/admin-dashboard';
+import { AdminShell } from '@/components/admin/admin-shell';
+import { AdminOverview } from '@/components/admin/admin-overview';
 import { requireAdminSession } from '@/lib/admin';
 
 export default async function AdminPage() {
-  if (!(await requireAdminSession())) {
-    redirect('/admin/login');
-  }
-
-  return <AdminDashboard />;
+  if (!(await requireAdminSession())) redirect('/admin/login');
+  return <AdminShell><AdminOverview /></AdminShell>;
 }

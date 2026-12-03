@@ -22,8 +22,8 @@ export function SiteHeader() {
             GA
           </div>
           <div>
-            <p className="font-medium tracking-[0.2em] text-[11px] uppercase text-[var(--muted)]">Godwin Azu</p>
-            <p className="font-serif text-lg tracking-tight">Studio</p>
+            <p className="font-medium tracking-[0.2em] text-[11px] uppercase text-[var(--muted)]">G-STROKE</p>
+            <p className="font-serif text-lg tracking-tight">visuals</p>
           </div>
         </Link>
 
