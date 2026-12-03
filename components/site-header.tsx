@@ -6,6 +6,7 @@ import Link from 'next/link';
 const navItems = [
   { href: '/', label: 'Home' },
   { href: '/gallery', label: 'Gallery' },
+  { href: '/reels', label: 'Reels' },
   { href: '/store', label: 'Store' },
   { href: '/commissions', label: 'Commissions' },
   { href: '/about', label: 'About' },

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { desc } from 'drizzle-orm';
 import { db } from '@/lib/db';
-import { artworks, commissions, orders } from '@/lib/schema';
+import { artworks, commissions, orders, reels } from '@/lib/schema';
 import { isAdminCookieHeader } from '@/lib/admin';
 
 export async function GET(request: Request) {
@@ -10,10 +10,11 @@ export async function GET(request: Request) {
   }
 
   try {
-    const [allOrders, allCommissions, allArtworks] = await Promise.all([
+    const [allOrders, allCommissions, allArtworks, allReels] = await Promise.all([
       db.select().from(orders).orderBy(desc(orders.createdAt)).limit(100),
       db.select().from(commissions).orderBy(desc(commissions.createdAt)).limit(100),
       db.select().from(artworks).orderBy(desc(artworks.createdAt)).limit(100),
+      db.select().from(reels).orderBy(desc(reels.createdAt)).limit(100),
     ]);
 
     const paidOrders = allOrders.filter((order) => order.status === 'PAID' || order.status === 'FULFILLED');
@@ -51,6 +52,7 @@ export async function GET(request: Request) {
       orders: allOrders,
       commissions: allCommissions,
       artworks: allArtworks,
+      reels: allReels,
     });
   } catch (error) {
     console.error('Admin data error', error);

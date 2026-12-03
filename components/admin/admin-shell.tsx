@@ -2,11 +2,12 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { BarChart3, Image, Link2, Package, ShoppingBag } from 'lucide-react';
+import { BarChart3, Clapperboard, Image, Link2, Package, ShoppingBag } from 'lucide-react';
 
 const links = [
   { href: '/admin', label: 'Overview', icon: BarChart3 },
   { href: '/admin/artworks', label: 'Artworks', icon: Image },
+  { href: '/admin/reels', label: 'Reels', icon: Clapperboard },
   { href: '/admin/orders', label: 'Orders', icon: ShoppingBag },
   { href: '/admin/commissions', label: 'Commissions', icon: Package },
   { href: '/admin/social-links', label: 'Social links', icon: Link2 },

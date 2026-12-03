@@ -8,17 +8,23 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { filename, contentType, kind = 'image' } = await request.json();
+    const { filename, contentType, kind = 'image', size } = await request.json();
     const allowedTypes = kind === 'digital'
       ? ['application/pdf', 'application/zip', 'application/x-zip-compressed', 'application/octet-stream']
-      : ['image/jpeg', 'image/png', 'image/webp'];
+      : kind === 'reel'
+        ? ['video/mp4', 'video/webm', 'video/quicktime']
+        : ['image/jpeg', 'image/png', 'image/webp'];
+
+    if (kind === 'reel' && (typeof size !== 'number' || size <= 0 || size > 150 * 1024 * 1024)) {
+      return NextResponse.json({ error: 'Reel size must be between 1 byte and 150 MB' }, { status: 413 });
+    }
 
     if (
       typeof filename !== 'string' ||
       filename.length > 180 ||
-      !/^[\w.-]+$/.test(filename) ||
+      !^[\w.-]+$/.test(filename) ||
       !allowedTypes.includes(contentType) ||
-      !['image', 'digital'].includes(kind)
+      !['image', 'digital', 'reel'].includes(kind)
     ) {
       return NextResponse.json({ error: 'Missing filename or contentType' }, { status: 400 });
     }
@@ -26,7 +32,8 @@ export async function POST(request: Request) {
     const bucketName = kind === 'digital' ? process.env.R2_BUCKET_NAME : process.env.R2_PUBLIC_BUCKET_NAME;
     if (!bucketName) return NextResponse.json({ error: 'The requested R2 bucket is not configured' }, { status: 503 });
 
-    const key = `${kind === 'digital' ? 'digital' : 'artworks'}/${Date.now()}-${filename}`;
+    const folder = kind === 'digital' ? 'digital' : kind === 'reel' ? 'reels' : 'artworks';
+    const key = `${folder}/${Date.now()}-${filename}`;
     const result = await createR2PresignedUploadUrl({ key, contentType, bucketName });
 
     return NextResponse.json({ ...result, key });

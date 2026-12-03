@@ -34,6 +34,19 @@ export type Commission = {
   status: string;
 };
 
+export type Reel = {
+  id: number;
+  title: string;
+  slug: string;
+  r2VideoKey: string;
+  r2VideoUrl: string;
+  artworkId: number | null;
+  isVisible: boolean;
+  archivedAt: string | null;
+  sortOrder: number;
+  createdAt: string;
+};
+
 export type DashboardData = {
   stats: { revenue: number; paidOrders: number; downloads: number };
   analytics: {
@@ -43,4 +56,5 @@ export type DashboardData = {
   orders: Order[];
   commissions: Commission[];
   artworks: Artwork[];
+  reels: Reel[];
 };

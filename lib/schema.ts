@@ -59,6 +59,19 @@ export const siteSettings = pgTable('site_settings', {
   updatedAt: timestamp('updated_at').notNull().defaultNow(),
 });
 
+export const reels = pgTable('reels', {
+  id: serial('id').primaryKey(),
+  title: varchar('title', { length: 255 }).notNull(),
+  slug: varchar('slug', { length: 255 }).notNull().unique(),
+  r2VideoKey: varchar('r2_video_key', { length: 500 }).notNull(),
+  r2VideoUrl: varchar('r2_video_url', { length: 500 }).notNull(),
+  artworkId: integer('artwork_id').references(() => artworks.id),
+  isVisible: boolean('is_visible').notNull().default(true),
+  archivedAt: timestamp('archived_at'),
+  sortOrder: integer('sort_order').notNull().default(0),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+});
+
 export const orders = pgTable('orders', {
   id: serial('id').primaryKey(),
   paystackReference: varchar('paystack_reference', { length: 255 }).notNull().unique(),
