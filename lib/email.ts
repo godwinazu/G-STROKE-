@@ -37,7 +37,7 @@ export async function sendDigitalDeliveryEmail({
     body: JSON.stringify({
       from,
       to: [email],
-      subject: 'Your Godwin Azu digital artwork is ready',
+      subject: 'Your G-STROKE visuals digital artwork is ready',
       html: `<div style="font-family:Arial,sans-serif;color:#111113;line-height:1.6"><p>Thank you for collecting work from the studio.</p><p>Your secure download links are available for 24 hours:</p><ul>${links}</ul><p>Order reference: ${escapeHtml(reference)}</p></div>`,
     }),
   });

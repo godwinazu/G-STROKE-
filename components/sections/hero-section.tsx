@@ -19,7 +19,7 @@ export function HeroSection({ featuredArtwork }: { featuredArtwork?: { title: st
           Drawing life into every quiet detail.
         </h1>
         <p className="mt-6 max-w-lg text-base leading-7 text-[var(--muted)]">
-          Godwin Azu creates graphite studies and original works that balance realism, emotion, and tactile paper grain. Each composition is built with patience, observation, and a belief in the power of subtle detail.
+          G-STROKE visuals creates graphite studies and original works that balance realism, emotion, and tactile paper grain. Each composition is built with patience, observation, and a belief in the power of subtle detail.
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
           <Button asChild>
@@ -52,7 +52,7 @@ export function HeroSection({ featuredArtwork }: { featuredArtwork?: { title: st
             {featuredArtwork ? (
               <ProtectedArtwork src={featuredArtwork.image} alt={featuredArtwork.title} className="h-[620px] w-full object-cover" />
             ) : (
-              <ProtectedArtwork src={portraitImage.src} alt="Graphite portrait by Godwin Azu" className="h-[620px] w-full object-cover" />
+              <ProtectedArtwork src={portraitImage.src} alt="Graphite portrait by G-STROKE visuals" className="h-[620px] w-full object-cover" />
             )}
           </div>
         </div>

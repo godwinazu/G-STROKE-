@@ -11,7 +11,7 @@ export default function AboutPage() {
         <p className="label">About the studio</p>
         <h1 className="mt-4 text-4xl md:text-6xl">Drawing life into every quiet detail.</h1>
         <p className="mt-6 max-w-2xl text-base leading-7 text-[var(--muted)]">
-          Godwin Azu is a fine artist and illustrator working across graphite, charcoal, and tactile observational studies.
+          G-STROKE visuals is an independent fine art studio. Led by Godwin Azu, it works across graphite, charcoal, and tactile observational studies.
           Each composition begins with patient looking: the story in light, the gesture in the body, and the depth in a surface that holds memory.
         </p>
       </div>

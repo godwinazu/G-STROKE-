@@ -1,6 +1,6 @@
-# G-STROKE
+# G-STROKE visuals
 
-Portfolio, artwork storefront, commission inquiries, and studio administration for Godwin Azu. Built with Next.js App Router, Neon Postgres, Drizzle ORM, Cloudflare R2, Paystack, and Resend.
+Portfolio, artwork storefront, commission inquiries, and studio administration for G-STROKE visuals. Built with Next.js App Router, Neon Postgres, Drizzle ORM, Cloudflare R2, Paystack, and Resend.
 
 ## Local setup
 

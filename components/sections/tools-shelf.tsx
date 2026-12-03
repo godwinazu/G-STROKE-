@@ -13,7 +13,7 @@ export function ToolsShelf() {
           <p className="label">About the artist</p>
           <h2 className="mt-3 text-4xl md:text-5xl">A study in patience and line.</h2>
           <p className="mt-5 text-base leading-7 text-[var(--muted)]">
-            Godwin Azu approaches drawing as a way of listening: observing natural form, deciding where silence belongs, and letting the graphite carry the mood of the subject. His work spans portraiture, wildlife observation, still life studies, and detailed digital concept pieces inspired by the same tactile philosophy.
+            G-STROKE visuals approaches drawing as a way of listening: observing natural form, deciding where silence belongs, and letting the graphite carry the mood of the subject. Its work spans portraiture, wildlife observation, still life studies, and detailed digital concept pieces inspired by the same tactile philosophy.
           </p>
         </div>
 

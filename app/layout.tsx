@@ -5,8 +5,8 @@ import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 
 export const metadata: Metadata = {
-  title: 'Godwin Azu | Fine Art & Graphite Studio',
-  description: 'Portfolio, gallery, digital storefront, and commissions for Godwin Azu.',
+  title: 'G-STROKE visuals | Fine Art & Graphite Studio',
+  description: 'Portfolio, gallery, digital storefront, and commissions from G-STROKE visuals.'
   icons: {
     icon: '/icon.svg',
   },
