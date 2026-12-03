@@ -1,7 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { X, ZoomIn, ZoomOut } from 'lucide-react';
+import { X, ZoomIn } from 'lucide-react';
+import { ProtectedArtwork } from '@/components/ui/protected-artwork';
 
 const categories = ['All', 'Portraits', 'Wildlife', 'Still Life', 'Fine Detail', 'Digital Works'];
 
@@ -18,7 +19,6 @@ const emptyArtworks: ArtworkCard[] = [];
 export function ArtworksShowcase({ artworks }: { artworks?: ArtworkCard[] }) {
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedWork, setSelectedWork] = useState<ArtworkCard | null>(null);
-  const [zoomed, setZoomed] = useState(false);
   const works = artworks || emptyArtworks;
 
   const filteredWorks = useMemo(() => {
@@ -58,7 +58,7 @@ export function ArtworksShowcase({ artworks }: { artworks?: ArtworkCard[] }) {
             <div className="relative flex h-80 items-center justify-center bg-[var(--card)]">
               <div className="gallery-artwork-stack">
                 <div className="gallery-artwork-card">
-                  <img src={work.image} alt={work.title} className="gallery-artwork-image" />
+                  <ProtectedArtwork src={work.image} alt={work.title} className="gallery-artwork-image" />
                 </div>
               </div>
             </div>
@@ -72,7 +72,7 @@ export function ArtworksShowcase({ artworks }: { artworks?: ArtworkCard[] }) {
               </div>
               <button
                 type="button"
-                onClick={() => { setSelectedWork(work); setZoomed(false); }}
+                onClick={() => setSelectedWork(work)}
                 className="flex w-full items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-transparent px-4 py-3 text-sm font-medium text-[var(--foreground)] transition hover:bg-[var(--accent-soft)]"
               >
                 <ZoomIn className="h-4 w-4" />
@@ -99,10 +99,7 @@ export function ArtworksShowcase({ artworks }: { artworks?: ArtworkCard[] }) {
 
             <div className="grid md:grid-cols-[1.25fr_0.75fr]">
               <div className="group relative min-h-[420px] overflow-hidden bg-[var(--background)]">
-                <button type="button" onClick={() => setZoomed((value) => !value)} aria-label={zoomed ? 'Zoom out artwork' : 'Zoom into artwork'} aria-pressed={zoomed} className="absolute right-4 top-4 z-10 rounded-full border border-white/30 bg-black/60 p-3 text-white backdrop-blur">
-                  {zoomed ? <ZoomOut className="h-4 w-4" /> : <ZoomIn className="h-4 w-4" />}
-                </button>
-                <img src={selectedWork.image} alt={selectedWork.title} className={`h-full min-h-[420px] w-full object-contain transition-transform duration-300 ${zoomed ? 'scale-150 cursor-zoom-out' : 'cursor-zoom-in'}`} />
+                <ProtectedArtwork src={selectedWork.image} alt={selectedWork.title} className="h-full min-h-[420px] w-full object-contain" />
               </div>
               <div className="flex flex-col justify-between p-6 md:p-8">
                 <div>

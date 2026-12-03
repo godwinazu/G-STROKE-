@@ -47,7 +47,21 @@ Do not commit `.env.local` or put secret keys in variables prefixed with `NEXT_P
 
 Create two buckets. The public bucket serves portfolio images; the private bucket must not have public access and stores digital products. Configure a custom domain or public development URL for the public bucket and use it as `R2_PUBLIC_BASE_URL`.
 
-Add a CORS rule to both buckets for the website origins that will upload from the browser. Allow `PUT`, `GET`, and `HEAD`; allow the `Content-Type` header; expose `ETag`. Include the exact production origin and, if needed, your Vercel preview origin. The application creates short-lived signed upload URLs only for authenticated admin sessions.
+Add this CORS rule to both the public and private buckets in Cloudflare R2. For the image upload error, make sure it is saved on the public bucket named `g-stroke` (the bucket in the failing request URL). Use the exact site origin with no trailing slash; add any custom production or Vercel preview origins you use.
+
+```json
+[
+	{
+		"AllowedOrigins": ["https://g-stroke.vercel.app"],
+		"AllowedMethods": ["GET", "HEAD", "PUT"],
+		"AllowedHeaders": ["*"],
+		"ExposeHeaders": ["ETag"],
+		"MaxAgeSeconds": 3600
+	}
+]
+```
+
+The application creates short-lived signed upload URLs only for authenticated admin sessions.
 
 ## Paystack
 

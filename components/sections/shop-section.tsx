@@ -5,6 +5,7 @@ import { Minus, Plus, ShoppingBag, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SquareLoader } from '@/components/ui/square-loader';
 import { formatMoney } from '@/lib/money';
+import { ProtectedArtwork } from '@/components/ui/protected-artwork';
 
 type Product = { id: string; name: string; type: 'Physical' | 'Digital'; price: number; note: string; imageUrl: string };
 type Options = { paperFinish: 'matte' | 'satin'; frame: 'none' | 'black' | 'oak' };
@@ -127,7 +128,7 @@ export function ShopSection() {
             </div>
           ) : products.map((product) => (
             <article key={product.id} className="panel p-6">
-              <img src={product.imageUrl} alt={product.name} className="mb-5 h-52 w-full rounded-xl object-cover" />
+              <ProtectedArtwork src={product.imageUrl} alt={product.name} className="mb-5 h-52 w-full rounded-xl object-cover" />
               <div className="mb-5 flex items-center justify-between gap-3">
                 <span className="rounded-full border border-[var(--border)] px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">
                   {product.type}

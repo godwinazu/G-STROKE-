@@ -1,9 +1,9 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { ProtectedArtwork } from '@/components/ui/protected-artwork';
 import portraitImage from '@/app/assets/potrait.jpeg';
 
 export function HeroSection({ featuredArtwork }: { featuredArtwork?: { title: string; image: string } }) {
@@ -50,20 +50,9 @@ export function HeroSection({ featuredArtwork }: { featuredArtwork?: { title: st
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(230,194,128,0.22),transparent_30%)]" />
           <div className="relative overflow-hidden rounded-[24px] border border-[var(--border)] bg-[var(--card)]">
             {featuredArtwork ? (
-              <Image
-                src={featuredArtwork.image}
-                alt={featuredArtwork.title}
-                width={1200}
-                height={1400}
-                className="h-[620px] w-full object-cover"
-              />
+              <ProtectedArtwork src={featuredArtwork.image} alt={featuredArtwork.title} className="h-[620px] w-full object-cover" />
             ) : (
-              <Image
-                src={portraitImage}
-                alt="Graphite portrait by Godwin Azu"
-                priority
-                className="h-[620px] w-full object-cover"
-              />
+              <ProtectedArtwork src={portraitImage.src} alt="Graphite portrait by Godwin Azu" className="h-[620px] w-full object-cover" />
             )}
           </div>
         </div>
