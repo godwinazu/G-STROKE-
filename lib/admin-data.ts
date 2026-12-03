@@ -29,6 +29,7 @@ export type Commission = {
   id: number;
   customerName: string;
   email: string;
+  phone: string | null;
   subjectType: string;
   budgetEstimate: number;
   status: string;

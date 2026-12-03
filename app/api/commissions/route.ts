@@ -6,6 +6,7 @@ import { commissions } from '@/lib/schema';
 const commissionSchema = z.object({
   customerName: z.string().min(2),
   email: z.string().email(),
+  phone: z.string().trim().min(7).max(40),
   subjectType: z.string().min(2),
   medium: z.string().min(2),
   dimensions: z.string().min(2),
@@ -25,6 +26,7 @@ export async function POST(request: Request) {
     await db.insert(commissions).values({
       customerName: parsed.data.customerName,
       email: parsed.data.email,
+      phone: parsed.data.phone,
       subjectType: parsed.data.subjectType,
       medium: parsed.data.medium,
       dimensions: parsed.data.dimensions,

@@ -28,7 +28,7 @@ export function AdminCommissions() {
       <div className="divide-y divide-[var(--border)]">
         {data?.commissions.map((commission) => (
           <div key={commission.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
-            <div><p className="font-medium">{commission.customerName} · {commission.subjectType}</p><p className="text-xs text-[var(--muted)]">{commission.email} · estimated {formatMoney(commission.budgetEstimate)} · {commission.status}</p></div>
+            <div><p className="font-medium">{commission.customerName} · {commission.subjectType}</p><p className="text-xs text-[var(--muted)]">{commission.email} · {commission.phone || 'Phone not provided'} · estimated {formatMoney(commission.budgetEstimate)} · {commission.status}</p></div>
             <select aria-label="Commission status" value={commission.status} onChange={(event) => updateCommission(commission.id, event.target.value)} className="rounded-lg border border-[var(--border)] bg-[var(--background)] px-2 py-2 text-xs">{['PENDING','APPROVED','IN_PROGRESS','COMPLETED'].map((status) => <option key={status}>{status}</option>)}</select>
           </div>
         ))}

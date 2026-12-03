@@ -92,6 +92,7 @@ export const commissions = pgTable('commissions', {
   id: serial('id').primaryKey(),
   customerName: varchar('customer_name', { length: 255 }).notNull(),
   email: varchar('email', { length: 255 }).notNull(),
+  phone: varchar('phone', { length: 40 }),
   subjectType: varchar('subject_type', { length: 120 }).notNull(),
   medium: varchar('medium', { length: 120 }).notNull(),
   dimensions: varchar('dimensions', { length: 120 }).notNull(),

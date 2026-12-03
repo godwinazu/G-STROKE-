@@ -20,7 +20,7 @@ export function CommissionsEstimator() {
   const [medium, setMedium] = useState<'graphite' | 'charcoal' | 'colored pencil'>('graphite');
   const [subject, setSubject] = useState<'portrait' | 'pet' | 'composition'>('portrait');
   const [size, setSize] = useState<'A4' | 'A3' | 'A2'>('A4');
-  const [form, setForm] = useState({ name: '', email: '', details: '' });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', details: '' });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
 
   const estimate = useMemo(() => {
@@ -38,6 +38,7 @@ export function CommissionsEstimator() {
         body: JSON.stringify({
           customerName: form.name,
           email: form.email,
+          phone: form.phone,
           subjectType: subject,
           medium,
           dimensions: size,
@@ -48,7 +49,7 @@ export function CommissionsEstimator() {
 
       if (!response.ok) throw new Error('Submission failed');
       setStatus('success');
-      setForm({ name: '', email: '', details: '' });
+      setForm({ name: '', email: '', phone: '', details: '' });
     } catch {
       setStatus('error');
     }
@@ -137,6 +138,17 @@ export function CommissionsEstimator() {
                 value={form.email}
                 onChange={(event) => setForm((current) => ({ ...current, email: event.target.value }))}
                 placeholder="Email address"
+                className="w-full rounded-2xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-sm text-[var(--foreground)] outline-none"
+              />
+              <input
+                type="tel"
+                required
+                minLength={7}
+                maxLength={40}
+                value={form.phone}
+                onChange={(event) => setForm((current) => ({ ...current, phone: event.target.value }))}
+                placeholder="Phone number"
+                autoComplete="tel"
                 className="w-full rounded-2xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-sm text-[var(--foreground)] outline-none"
               />
               <textarea
