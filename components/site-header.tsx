@@ -19,14 +19,14 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[color:var(--background)]/80 backdrop-blur-xl">
       <div className="container-shell flex h-20 items-center justify-between gap-8">
-        <Link href="/" aria-label="G-STROKE visuals home" className="flex h-12 items-center overflow-hidden">
+        <Link href="/" aria-label="G-STROKE visuals home" className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--border)] bg-[var(--card)]">
           <Image
             src="/logo-opaque.png"
             alt="G-STROKE visuals"
-            width={240}
-            height={120}
+            width={96}
+            height={96}
             priority
-            className="h-12 w-auto object-contain"
+            className="h-full w-full rounded-full object-cover"
           />
         </Link>
 
