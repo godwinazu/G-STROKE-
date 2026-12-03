@@ -12,28 +12,29 @@ export async function POST(request: Request) {
     const allowedTypes = kind === 'digital'
       ? ['application/pdf', 'application/zip', 'application/x-zip-compressed', 'application/octet-stream']
       : kind === 'reel'
-        ? ['video/mp4', 'video/webm', 'video/quicktime']
+        ? ['video/mp4', 'video/webm', 'video/quicktime', 'video/x-m4v', 'application/octet-stream']
         : ['image/jpeg', 'image/png', 'image/webp'];
 
     if (kind === 'reel' && (typeof size !== 'number' || size <= 0 || size > 150 * 1024 * 1024)) {
       return NextResponse.json({ error: 'Reel size must be between 1 byte and 150 MB' }, { status: 413 });
     }
 
-    if (
-      typeof filename !== 'string' ||
-      filename.length > 180 ||
-      !/^[\w.-]+$/.test(filename) ||
-      !allowedTypes.includes(contentType) ||
-      !['image', 'digital', 'reel'].includes(kind)
-    ) {
-      return NextResponse.json({ error: 'Missing filename or contentType' }, { status: 400 });
+    if (typeof filename !== 'string' || filename.length > 180) {
+      return NextResponse.json({ error: 'A valid filename is required (180 characters maximum)' }, { status: 400 });
+    }
+    if (!allowedTypes.includes(contentType)) {
+      return NextResponse.json({ error: `Unsupported ${kind} file type: ${contentType || 'unknown'}` }, { status: 400 });
+    }
+    if (!['image', 'digital', 'reel'].includes(kind)) {
+      return NextResponse.json({ error: 'Unsupported upload kind' }, { status: 400 });
     }
 
     const bucketName = kind === 'digital' ? process.env.R2_BUCKET_NAME : process.env.R2_PUBLIC_BUCKET_NAME;
     if (!bucketName) return NextResponse.json({ error: 'The requested R2 bucket is not configured' }, { status: 503 });
 
+    const safeFilename = filename.trim().replace(/[^\w.-]+/g, '-').replace(/^-+|-+$/g, '') || 'reel';
     const folder = kind === 'digital' ? 'digital' : kind === 'reel' ? 'reels' : 'artworks';
-    const key = `${folder}/${Date.now()}-${filename}`;
+    const key = `${folder}/${Date.now()}-${safeFilename}`;
     const result = await createR2PresignedUploadUrl({ key, contentType, bucketName });
 
     return NextResponse.json({ ...result, key });

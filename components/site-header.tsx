@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 
 const navItems = [
@@ -18,14 +19,15 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[color:var(--background)]/80 backdrop-blur-xl">
       <div className="container-shell flex h-20 items-center justify-between gap-8">
-        <Link href="/" className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card)] text-sm font-semibold">
-            GA
-          </div>
-          <div>
-            <p className="font-medium tracking-[0.2em] text-[11px] uppercase text-[var(--muted)]">G-STROKE</p>
-            <p className="font-serif text-lg tracking-tight">visuals</p>
-          </div>
+        <Link href="/" aria-label="G-STROKE visuals home" className="flex h-12 items-center overflow-hidden">
+          <Image
+            src="/logo-opaque.png"
+            alt="G-STROKE visuals"
+            width={240}
+            height={120}
+            priority
+            className="h-12 w-auto object-contain"
+          />
         </Link>
 
         {/* Desktop nav */}
