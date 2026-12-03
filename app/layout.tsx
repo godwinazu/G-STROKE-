@@ -6,7 +6,7 @@ import { SiteFooter } from '@/components/site-footer';
 
 export const metadata: Metadata = {
   title: 'G-STROKE visuals | Fine Art & Graphite Studio',
-  description: 'Portfolio, gallery, digital storefront, and commissions from G-STROKE visuals.'
+  description: 'Portfolio, gallery, digital storefront, and commissions from G-STROKE visuals.',
   icons: {
     icon: '/icon.svg',
   },
